@@ -82,7 +82,11 @@ export default function Header() {
         <div className="header-wrap container">
           <div
             className="toggle-nav btn menu-bar mr-4 ml-0 p-0 d-lg-none d-flex text-white"
-            onClick={() => setMobileOpen(true)}
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              setMobileOpen(true);
+            }}
             role="button"
             tabIndex={0}
             onKeyDown={(e) => e.key === 'Enter' && setMobileOpen(true)}
@@ -204,8 +208,18 @@ export default function Header() {
 
       {mobileOpen && (
         <>
-          <div className="mobile-nav-overlay-custom open" onClick={() => setMobileOpen(false)} role="presentation" />
-          <nav className="mobile-nav-panel open">
+          <nav className="mobile-nav-panel open" aria-label="Menu di động">
+            <div className="mobile-nav-panel__head">
+              <span>Menu</span>
+              <button
+                type="button"
+                className="mobile-nav-panel__close"
+                aria-label="Đóng menu"
+                onClick={() => setMobileOpen(false)}
+              >
+                ×
+              </button>
+            </div>
             {NAV_LINKS.map((link) => (
               <div key={link.path}>
                 <Link to={link.path} onClick={() => setMobileOpen(false)}>
@@ -219,6 +233,12 @@ export default function Header() {
               </div>
             ))}
           </nav>
+          <div
+            className="mobile-nav-overlay-custom"
+            onClick={() => setMobileOpen(false)}
+            role="presentation"
+            aria-hidden="true"
+          />
         </>
       )}
     </>
