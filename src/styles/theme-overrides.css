@@ -1,0 +1,442 @@
+/* React / clone-specific overrides on top of original Haravan theme CSS */
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+#root > * {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-wrapper {
+  flex: 1;
+}
+
+/* Home hero slider — slightly smaller than full 781px design height */
+.section-section_slider .home-slider .items {
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.section-section_slider .home-slider .items img {
+  width: 100%;
+  height: auto;
+  max-height: 680px;
+  object-fit: cover;
+  object-position: center;
+}
+
+@media (max-width: 767px) {
+  .section-section_slider .home-slider .items img {
+    max-height: 380px;
+  }
+}
+
+@media (min-width: 1400px) {
+  .section-section_slider .home-slider .items img {
+    max-height: 720px;
+  }
+}
+
+/* Collection filter sidebar mobile */
+@media (max-width: 991px) {
+  .dqdt-sidebar {
+    position: fixed;
+    top: 0;
+    left: -100%;
+    z-index: 9999;
+    width: 85%;
+    max-width: 320px;
+    height: 100vh;
+    overflow-y: auto;
+    transition: left 0.3s ease;
+  }
+  .dqdt-sidebar.active {
+    left: 0;
+  }
+}
+
+/* Wishlist — theme uses .js-inWishlist; keep fallback for .active */
+.btn-wishlist.js-inWishlist .fa-heart.fas,
+.btn-wishlist.active .fa-heart.fas,
+.btn-wishlist:not(.js-inWishlist):not(.active) .fa-heart.far {
+  display: inline;
+}
+
+.btn-wishlist.js-inWishlist .fa-heart.far,
+.btn-wishlist.active .fa-heart.far,
+.btn-wishlist:not(.js-inWishlist):not(.active) .fa-heart.fas {
+  display: none;
+}
+
+.btn-wishlist {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* Product card hover — match original list_hover_pro / theme behavior */
+@media (min-width: 1025px) {
+  .list_hover_pro .item_product_main:hover,
+  .section_product_top .item_product_main:hover,
+  .flashsale__item:hover .item_product_main {
+    position: relative;
+    z-index: 3;
+  }
+
+  .list_hover_pro .item_product_main:hover .product-promotion.hidden,
+  .section_product_top .item_product_main:hover .product-promotion.hidden,
+  .flashsale .item_product_main:hover .product-promotion.hidden {
+    display: block !important;
+  }
+}
+
+/* Product frame overlay (Lego / framed products) */
+.product-thumbnail .product-frame {
+  position: absolute;
+  top: var(--img-top, 50%);
+  left: var(--img-left, 50%);
+  transform: translate(-50%, -50%) scale(1);
+  z-index: 9;
+  pointer-events: none;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+}
+
+/* Flash sale sold bar on hover like original */
+.flashsale__item:hover .flashsale__bottom,
+.item_product_main:hover .flashsale__bottom {
+  display: block !important;
+}
+
+/* Mobile: horizontal scroll product rows (theme index.css) */
+@media (max-width: 767px) {
+  .section_product_top .tab-content.current .row.one_row,
+  .flashsale .row.one-row {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .section_ss_collection .hrz-scroll {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .section_insta .hrz-scroll {
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Kill all theme overlay layers that block clicks */
+.ega-header-layer,
+.cart-coupon-overlay,
+.search-overlay,
+.modal-backdrop,
+.fancybox-overlay,
+.ega-header.header_sticky {
+  display: none !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+
+/* Main header scroll shadow only */
+.ega-header:not(.header_sticky).active {
+  box-shadow: 0 0 5px 1px rgba(0, 0, 0, 0.4);
+}
+
+/* Custom search modal (replaces theme sticky header + layer) */
+.mixi-search-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 80px;
+}
+
+.mixi-search-panel {
+  position: relative;
+  width: calc(100% - 30px);
+  max-width: 640px;
+  background: #fff;
+  padding: 24px;
+  border-radius: 8px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.mixi-search-panel .ega-form-search {
+  display: block !important;
+}
+
+.mixi-search-close {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  background: none;
+  border: none;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  color: #666;
+  z-index: 1;
+}
+
+
+/* Icon arrow for category */
+.icon-arrow-right {
+  width: 12px;
+  height: 12px;
+  display: inline-block;
+}
+
+/* Search overlay */
+.search-overlay-custom {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 2000;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 100px;
+}
+
+.search-overlay-custom .ega-form-search {
+  display: block !important;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 15px;
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+/* Mobile nav */
+.mobile-nav-panel {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 280px;
+  height: 100vh;
+  background: #fff;
+  z-index: 3000;
+  transform: translateX(-100%);
+  transition: transform 0.3s;
+  overflow-y: auto;
+  box-shadow: 2px 0 12px rgba(0, 0, 0, 0.15);
+}
+
+.mobile-nav-panel.open {
+  transform: translateX(0);
+}
+
+.mobile-nav-overlay-custom {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 9998;
+}
+
+.mobile-nav-overlay-custom.open {
+  display: block;
+}
+
+.mobile-nav-panel a {
+  display: block;
+  padding: 14px 20px;
+  color: var(--text-color);
+  font-weight: 600;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.mobile-nav-panel a.sub {
+  padding-left: 36px;
+  font-weight: 400;
+  font-size: 13px;
+}
+
+/* Floating contact buttons from original */
+.addthis-sharing {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.addthis-sharing a {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.addthis-sharing .phone-btn {
+  background: var(--footer-bg);
+}
+
+.addthis-sharing .messenger-btn {
+  background: #0084ff;
+}
+
+/* Page content areas */
+.page-content-area {
+  padding: 30px 0 50px;
+}
+
+.page-content-area .heading-bar__title {
+  font-size: 24px;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+.content-page-box {
+  background: #fff;
+  padding: 32px;
+  border-radius: 8px;
+  line-height: 1.8;
+}
+
+/* Auth forms */
+.auth-form-box {
+  max-width: 480px;
+  margin: 0 auto;
+  background: #fff;
+  padding: 32px;
+  border-radius: 8px;
+}
+
+/* Product detail page extras */
+.product-detail-page .product-promotion:not(.hidden) {
+  display: block !important;
+  margin-top: 16px;
+  padding: 16px;
+  background: #fff;
+  border-radius: 8px;
+}
+
+.product-detail-gallery img {
+  width: 100%;
+  border-radius: 8px;
+}
+
+.product-detail-info .price {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--price-color);
+}
+
+.swatch-btn {
+  padding: 8px 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  background: #fff;
+  margin: 4px;
+  cursor: pointer;
+}
+
+.swatch-btn.active {
+  border-color: var(--primary-color);
+  background: var(--primary-color);
+  color: #fff;
+}
+
+/* Cart / checkout tables */
+.cart-table-custom {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+}
+
+.cart-table-custom th,
+.cart-table-custom td {
+  padding: 16px;
+  border-bottom: 1px solid var(--border-color);
+  text-align: left;
+}
+
+.btn-main {
+  background: var(--addtocart-bg);
+  color: #fff;
+  padding: 10px 24px;
+  border-radius: 4px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  display: inline-block;
+}
+
+.btn-main:hover {
+  color: #fff;
+  opacity: 0.9;
+}
+
+/* Star icons in reviews */
+.star-vote .fa-star {
+  color: #fabd0d;
+  font-size: 14px;
+}
+
+/* Instagram icon overlay */
+.insta-icon-wrap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.insta_item:hover .insta-icon-wrap {
+  opacity: 1;
+}
+
+.insta-icon {
+  color: #fff;
+  font-size: 28px;
+}
+
+/* Lookbook popover dots */
+.popover-dot {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--primary-color);
+  left: calc(var(--posx) * 1%);
+  top: calc(var(--posy) * 1%);
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.popover-dot svg {
+  width: 12px;
+  height: 12px;
+  fill: var(--primary-color);
+}
+
+.lookbooks-banner__photo {
+  position: relative;
+}

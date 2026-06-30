@@ -1,0 +1,36 @@
+:root {
+  --text-color: #000000;
+  --body-background: #f8f8f8;
+  --text-secondary-color: #666666;
+  --primary-color: #080808;
+  --secondary-color: #292929;
+  --price-color: #155bf6;
+  --subheader-background: #e5677d;
+  --subheader-color: #f9f9f6;
+  --header-category-bg: #a50a06;
+  --header-category-color: #fff3f4;
+  --label-background: #df0000;
+  --label-color: #ffffff;
+  --footer-bg: #14b8b9;
+  --footer-color: #ffffff;
+  --sale-pop-color: #d82e4d;
+  --addtocart-bg: #155bf6;
+  --addtocart-text-color: #ffffff;
+  --cta-color: #000000;
+  --section-coupon-bg: #155bf6;
+  --coupon-title-color: #155bf6;
+  --coupon-button-color: #155bf6;
+  --border-color: #f1f1f1;
+  --link-color: #2f80ed;
+  --coupon-code-background: #fff;
+  --coupon-lite-border: #155bf6;
+  --product-promotion-bg: #f33828;
+  --policies-bg: #ffffff;
+  --policies-color: #050000;
+  --product-promotion-color: #155bf6;
+  --top-banner-bg: #14b8b9;
+  --header-bg: #080808;
+  --flash-sale-red: #ff1010;
+  --container-max: 1200px;
+  --font-family: 'Mulish', sans-serif;
+}
