@@ -397,21 +397,14 @@ textarea {
   margin-right: 4px;
 }
 
-.navigation .list-group-item > a i .icon,
-.btn-icon .icon {
+/* Arrow size only — rotation is handled by theme header.css (45deg on i+svg = down chevron) */
+.btn-icon .icon,
+.navigation .list-group-item > a .icon {
   width: 0.7em;
   height: 0.7em;
   display: inline-block;
   fill: currentColor;
-  transform: rotate(90deg);
-}
-
-.btn-icon .icon {
-  transform: rotate(0deg);
-}
-
-.navigation .list-group-item > a i .icon {
-  transform: rotate(90deg);
+  vertical-align: middle;
 }
 
 /* Page content areas */
