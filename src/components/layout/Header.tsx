@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useApp } from '../../context/AppContext';
 import { NAV_LINKS, ASSETS } from '../../data/products';
+import { IconArrow } from '../ui/IconSprites';
 
 function TopBanner() {
   const { showTopBanner, setShowTopBanner } = useApp();
@@ -108,9 +109,14 @@ export default function Header() {
                   {NAV_LINKS.map((link) => (
                     <li key={link.path} className="menu-item list-group-item">
                       <Link to={link.path} className="menu-item__link" title={link.label}>
+                        {'icon' in link && link.icon && (
+                          <img src={link.icon} alt={link.label} />
+                        )}
                         <span>{link.label}</span>
                         {link.children && (
-                          <i className="fas fa-chevron-down float-right" style={{ fontSize: 10 }} />
+                          <i className="float-right" data-toggle-submenu>
+                            <IconArrow />
+                          </i>
                         )}
                       </Link>
                       {link.children && (
@@ -208,9 +214,27 @@ export default function Header() {
 
       {mobileOpen && (
         <>
-          <nav className="mobile-nav-panel open" aria-label="Menu di động">
-            <div className="mobile-nav-panel__head">
-              <span>Menu</span>
+          <nav className="mobile-nav-panel open" id="mobile-menu" aria-label="Menu di động">
+            <div className="mobile-nav-panel__head media d-flex user-menu">
+              <i className="fas fa-user-circle mr-3 align-self-center" />
+              <div className="media-body d-md-flex flex-column flex-grow-1">
+                {user ? (
+                  <Link to="/account" className="d-block" title="Tài khoản" onClick={() => setMobileOpen(false)}>
+                    Tài khoản
+                  </Link>
+                ) : (
+                  <>
+                    <Link to="/account/login" className="d-block" title="Tài khoản" onClick={() => setMobileOpen(false)}>
+                      Tài khoản
+                    </Link>
+                    <small>
+                      <Link to="/account/login" title="Đăng nhập" onClick={() => setMobileOpen(false)}>
+                        Đăng nhập
+                      </Link>
+                    </small>
+                  </>
+                )}
+              </div>
               <button
                 type="button"
                 className="mobile-nav-panel__close"
@@ -220,21 +244,44 @@ export default function Header() {
                 ×
               </button>
             </div>
-            {NAV_LINKS.map((link) => (
-              <div key={link.path}>
-                <Link to={link.path} onClick={() => setMobileOpen(false)}>
-                  {link.label}
-                </Link>
-                {link.children?.map((c) => (
-                  <Link key={c.path} to={c.path} className="sub" onClick={() => setMobileOpen(false)}>
-                    {c.label}
-                  </Link>
-                ))}
-              </div>
-            ))}
+            <div className="mobile-menu-body scroll">
+              <nav>
+                <ul className="navigation list-group list-group-flush scroll">
+                  {NAV_LINKS.map((link) => (
+                    <li key={link.path} className="menu-item list-group-item">
+                      <Link
+                        to={link.path}
+                        className="menu-item__link"
+                        title={link.label}
+                        onClick={() => !link.children && setMobileOpen(false)}
+                      >
+                        {'icon' in link && link.icon && <img src={link.icon} alt={link.label} />}
+                        <span>{link.label}</span>
+                        {link.children && (
+                          <i className="float-right">
+                            <IconArrow />
+                          </i>
+                        )}
+                      </Link>
+                      {link.children?.map((c) => (
+                        <Link
+                          key={c.path}
+                          to={c.path}
+                          className="d-block"
+                          style={{ padding: '10px 20px 10px 40px', fontSize: 14 }}
+                          onClick={() => setMobileOpen(false)}
+                        >
+                          {c.label}
+                        </Link>
+                      ))}
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            </div>
           </nav>
           <div
-            className="mobile-nav-overlay-custom"
+            className="mobile-nav-overlay-custom menu-overlay"
             onClick={() => setMobileOpen(false)}
             role="presentation"
             aria-hidden="true"

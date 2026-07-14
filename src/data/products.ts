@@ -343,6 +343,7 @@ export const NAV_LINKS = [
   {
     label: 'Sản phẩm',
     path: '/collections/all',
+    icon: `${IMG}/menu_icon_3.png`,
     children: CATEGORIES.map((c) => ({ label: c.name, path: `/collections/${c.slug}` })),
   },
   { label: 'Blog', path: '/blogs/news' },

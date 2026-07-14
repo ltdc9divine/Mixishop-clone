@@ -23,12 +23,15 @@ export default function Footer() {
                   <i className="fa fa-mobile-alt" />
                   <div className="content">
                     Số điện thoại:{' '}
-                    <a className="link" href="tel:0822221992">
-                      08 2222 1992
-                    </a>{' '}
-                    / Mã số hộ kinh doanh: 8372170944 / Mã số đăng kí hộ kinh doanh : 01E8029746 /
-                    Đăng ký lần đầu: Ngày 12 tháng 06 năm 2020 / Đăng ký thay đổi lần thứ 4: Ngày
-                    12 tháng 12 năm 2024
+                    <a
+                      className="link"
+                      title="08 2222 1992"
+                      href="tel:0822221992"
+                    >
+                      08 2222 1992 / Mã số hộ kinh doanh: 8372170944 / Mã số đăng kí hộ kinh
+                      doanh : 01E8029746 / Đăng ký lần đầu: Ngày 12 tháng 06 năm 2020 / Đăng
+                      ký thay đổi lần thứ 4: Ngày 12 tháng 12 năm 2024
+                    </a>
                   </div>
                 </div>
                 <div className="single-contact">

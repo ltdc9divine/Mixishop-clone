@@ -2,6 +2,7 @@ import { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import ProductCard from '../components/ui/ProductCard';
 import FlashCountdown from '../components/ui/FlashCountdown';
+import { IconArrow } from '../components/ui/IconSprites';
 import {
   CATEGORIES,
   HOT_PRODUCTS,
@@ -205,8 +206,8 @@ export default function Home() {
                     ))}
                   </div>
                   <div className="text-center mt-3 col-12">
-                    <Link to="/collections/do-xuan-he" className="btn btn-main btn-icon">
-                      Xem tất cả
+                    <Link to="/collections/do-xuan-he" className="btn btn-main btn-icon" title="Xem tất cả">
+                      Xem tất cả <IconArrow />
                     </Link>
                   </div>
                 </div>
@@ -322,8 +323,8 @@ export default function Home() {
                   ))}
                 </div>
                 <div className="text-center mt-3">
-                  <Link to={collectionLink1} className="btn btn-main">
-                    Xem tất cả
+                  <Link to={collectionLink1} className="btn btn-main btn-icon btn-pill" title="Xem tất cả">
+                    Xem tất cả <IconArrow />
                   </Link>
                 </div>
               </div>
@@ -362,8 +363,8 @@ export default function Home() {
                   ))}
                 </div>
                 <div className="text-center mt-3">
-                  <Link to="/collections/all" className="btn btn-main">
-                    Xem tất cả
+                  <Link to="/collections/all" className="btn btn-main btn-icon btn-pill" title="Xem tất cả">
+                    Xem tất cả <IconArrow />
                   </Link>
                 </div>
               </div>
