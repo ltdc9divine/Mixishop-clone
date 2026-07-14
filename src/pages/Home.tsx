@@ -18,6 +18,7 @@ export default function Home() {
   const [flashTab, setFlashTab] = useState('tab-1');
   const [collectionTab1, setCollectionTab1] = useState<keyof typeof HOME_COLLECTION_TABS>('product_top_1-tab-1');
   const [collectionTab2, setCollectionTab2] = useState('product_top_2-tab-1');
+  const [tab2SelectOpen, setTab2SelectOpen] = useState(false);
 
   const collectionProducts1 = useMemo(() => {
     const slug = HOME_COLLECTION_TABS[collectionTab1];
@@ -26,7 +27,11 @@ export default function Home() {
 
   const collectionLink1 = `/collections/${HOME_COLLECTION_TABS[collectionTab1]}`;
 
-  const collectionProducts2 = HOT_PRODUCTS.slice(0, 5);
+  const TAB2_OPTIONS = [
+    { id: 'product_top_2-tab-1', label: 'Sản phẩm hot' },
+    { id: 'product_top_2-tab-2', label: 'Sản phẩm outfits' },
+  ];
+  const tab2Label = TAB2_OPTIONS.find((t) => t.id === collectionTab2)?.label || 'Sản phẩm hot';
 
   return (
     <div id="template-index-content">
@@ -337,29 +342,45 @@ export default function Home() {
       <section className="section awe-section-9 section-section_product_top_2">
         <section className="section_product_top section">
           <div className="container card border-0">
-            <div className="title_module_main heading-bar e-tabs d-flex align-items-center flex-wrap heading-style1 justify-content-around">
+            <div className="title_module_main heading-bar e-tabs d-flex align-items-center flex-wrap heading-style2 justify-content-center">
               <h2 className="heading-bar__title">Bạn đang xem</h2>
-              <ul className="tabs tabs-title list-unstyled m-0 mt-2 tabs-group d-flex align-items-center">
-                {[
-                  { id: 'product_top_2-tab-1', label: 'Sản phẩm hot' },
-                  { id: 'product_top_2-tab-2', label: 'Sản phẩm outfits' },
-                ].map((tab, idx) => (
-                  <li
-                    key={tab.id}
-                    className={`ega-small tab-link link ${idx > 0 ? 'ml-4' : ''} ${collectionTab2 === tab.id ? 'current' : ''}`}
-                    onClick={() => setCollectionTab2(tab.id)}
-                    role="presentation"
-                  >
-                    {tab.label}
-                  </li>
-                ))}
-              </ul>
+              <div
+                className={`tabs-select-wrap position-relative${tab2SelectOpen ? '' : ' select-hide'}`}
+              >
+                <div
+                  className="tabs-select"
+                  onClick={() => setTab2SelectOpen((o) => !o)}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => e.key === 'Enter' && setTab2SelectOpen((o) => !o)}
+                >
+                  <span>{tab2Label}</span> <IconArrow />
+                </div>
+                <ul className="tabs tabs-title list-unstyled m-0 mt-2 tabs-group d-flex align-items-center">
+                  {TAB2_OPTIONS.map((tab) => (
+                    <li
+                      key={tab.id}
+                      className={`ega-small tab-link link ${tab.id === 'product_top_2-tab-2' ? 'ml-4' : ''} ${collectionTab2 === tab.id ? 'current' : ''}`}
+                      onClick={() => {
+                        setCollectionTab2(tab.id);
+                        setTab2SelectOpen(false);
+                      }}
+                      role="presentation"
+                    >
+                      {tab.label}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
             <div className="e-tabs">
               <div className="tab-content content_extab current">
                 <div className="row mt-3 one_row" style={{ ['--limit-column' as string]: 10 }}>
-                  {collectionProducts2.map((p) => (
-                    <ProductCard key={p.id} product={p} variant="collection" grid="home" />
+                  {(collectionTab2 === 'product_top_2-tab-1'
+                    ? HOT_PRODUCTS.slice(0, 5)
+                    : HOT_PRODUCTS.slice(0, 5)
+                  ).map((p) => (
+                    <ProductCard key={`${collectionTab2}-${p.id}`} product={p} variant="collection" grid="home" />
                   ))}
                 </div>
                 <div className="text-center mt-3">

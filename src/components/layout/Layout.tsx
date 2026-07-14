@@ -3,7 +3,6 @@ import { useEffect } from 'react';
 import Header from './Header';
 import Footer from './Footer';
 import FloatingButtons from '../ui/FloatingButtons';
-import IconSprites from '../ui/IconSprites';
 import PageStyles from './PageStyles';
 import { BODY_IDS } from '../../data/pageStyles';
 
@@ -49,7 +48,6 @@ export default function Layout() {
 
   return (
     <>
-      <IconSprites />
       <PageStyles page={styleKey} />
       <Header />
       <main className="page-wrapper">

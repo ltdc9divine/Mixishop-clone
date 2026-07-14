@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useApp } from '../../context/AppContext';
 import { NAV_LINKS, ASSETS } from '../../data/products';
-import { IconArrow } from '../ui/IconSprites';
+import { IconArrow, IconSearch, IconUser, IconCart } from '../ui/IconSprites';
 
 function TopBanner() {
   const { showTopBanner, setShowTopBanner } = useApp();
@@ -151,10 +151,10 @@ export default function Header() {
                 tabIndex={0}
                 onKeyDown={(e) => e.key === 'Enter' && setSearchOpen(true)}
               >
-                <i className="fas fa-search" />
+                <IconSearch />
               </span>
               <div id="icon-account" className="ega-color--inherit header-icon icon-account d-none d-md-block d-lg-block">
-                <i className="fas fa-user" />
+                <IconUser />
                 <div className="account-action">
                   {user ? (
                     <>
@@ -175,7 +175,7 @@ export default function Header() {
               </Link>
               <div className="mini-cart text-xs-center">
                 <Link className="header-icon cart-count ega-color--inherit" to="/cart" title="Giỏ hàng">
-                  <i className="fas fa-shopping-cart" />
+                  <IconCart />
                   <span className="count_item count_item_pr">{cartCount}</span>
                 </Link>
               </div>
